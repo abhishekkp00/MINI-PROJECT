@@ -1,0 +1,167 @@
+.register-form {
+  width: 100%;
+}
+
+.name-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.half-width {
+  margin-bottom: 20px;
+}
+
+.terms-section {
+  margin-bottom: 32px;
+}
+
+.terms-section .checkbox-label {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+
+.terms-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.terms-link:hover {
+  color: #7b8ef0;
+  text-decoration: underline;
+}
+
+.register-button {
+  width: 100%;
+  margin-bottom: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+}
+
+.register-button:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.register-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.register-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Password strength indicator */
+.password-strength {
+  margin-top: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.strength-bar {
+  height: 3px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.strength-bar.weak {
+  background: #ff4757;
+}
+
+.strength-bar.medium {
+  background: #ffa502;
+}
+
+.strength-bar.strong {
+  background: #2ed573;
+}
+
+.strength-text {
+  font-size: 12px;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Enhanced animations */
+.name-inputs {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.input-group:nth-child(n+3) {
+  animation: slideInRight 0.4s ease-out;
+  animation-delay: 0.1s;
+}
+
+.terms-section {
+  animation: fadeInUp 0.5s ease-out;
+  animation-delay: 0.2s;
+}
+
+.register-button {
+  animation: fadeInUp 0.5s ease-out;
+  animation-delay: 0.3s;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .name-inputs {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .register-button {
+    font-size: 15px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terms-section .checkbox-label {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
